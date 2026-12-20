@@ -74,6 +74,19 @@ a{color:var(--red)}
 
 
 <style>
+.vidbox{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#000}
+.vidbox iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vidlink{margin:10px 0 0;font-size:16px}
+</style>
+<section class="sec" aria-labelledby="vid">
+  <h2 id="vid">فيديو توعوي</h2>
+  <div class="vidbox">
+    <iframe src="https://www.youtube.com/embed/T8VkEeuI0TU" title="فيديو توعوي عن بطانية الحريق" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  </div>
+  <p class="vidlink"><a href="https://youtu.be/T8VkEeuI0TU">فتح الفيديو على يوتيوب</a></p>
+</section>
+
+<style>
 .alert h2{font:800 30px/1.3 var(--f-display);margin:0 0 10px}
 .alert ul{margin:0;padding-inline-start:24px;display:grid;gap:10px}
 .alert li{font:700 21px/1.9 var(--f-body);color:var(--ink)}
@@ -88,19 +101,6 @@ a{color:var(--red)}
       <li>لا ترفعي البطانية قبل أن يبرد الإناء فقد يشتعل الحريق مرة أخرى</li>
     </ul>
   </div>
-</section>
-
-<style>
-.vidbox{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#000}
-.vidbox iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.vidlink{margin:10px 0 0;font-size:16px}
-</style>
-<section class="sec" aria-labelledby="vid">
-  <h2 id="vid">فيديو توعوي</h2>
-  <div class="vidbox">
-    <iframe src="https://www.youtube.com/embed/T8VkEeuI0TU" title="فيديو توعوي عن بطانية الحريق" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-  </div>
-  <p class="vidlink"><a href="https://youtu.be/T8VkEeuI0TU">فتح الفيديو على يوتيوب</a></p>
 </section>
 
 <style>
@@ -133,11 +133,9 @@ a{color:var(--red)}
 .acts a{text-decoration:none;display:inline-block}
 </style>
 <section class="sec" id="survey" aria-labelledby="svh">
-  <div class="warn">
+  <div class="sv">
     <h2 id="svh">استبانة بطانية الحريق</h2>
     <p>لقياس أثر التوعية اكتبي اسمك ثم أجيبي عن الأسئلة السبعة</p>
-  </div>
-  <div class="sv">
     <form id="nameForm" class="nm" novalidate>
       <label for="uname">الاسم (إلزامي)</label>
       <input id="uname" name="uname" type="text" autocomplete="name" placeholder="اكتبي اسمك">
