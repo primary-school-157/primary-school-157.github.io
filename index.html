@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>لحظة سلامة بطانية الحريق ابتدائية 157</title>
+<title>بطانية الحريق ابتدائية 157</title>
 <meta name="claude:search" content="Arabic right-to-left safety awareness page about fire blankets for Primary School 157, prepared by the school security and safety coordinator. Explains what a fire blanket is, how to use it, a warning, a video and a seven-question awareness survey with a score that can be copied or shared by WhatsApp. Green and white design like a school safety notice.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -36,28 +36,17 @@ a{color:var(--red)}
 .hero .by{color:var(--red);font:700 16px var(--f-display)}
 .cta{justify-self:start;display:inline-block;margin-top:6px;background:#2a9d8a;color:#fff;text-decoration:none;font:700 17px var(--f-display);padding:10px 22px;border-radius:999px}
 .fig{margin:20px 0 0;display:grid;gap:8px;justify-items:center}
-.fig svg{width:min(280px,70%);height:auto}
+.fig img{width:min(320px,80%);height:auto;border-radius:14px}
 .fig figcaption{font-size:14px;color:var(--muted)}
 </style>
 <div class="band">الابتدائية 157 | الأمن والسلامة المدرسية</div>
 <header class="hero">
-  <span class="series">لحظة سلامة | دقيقة من وقتك لأمانك</span>
+  <span class="series">دقيقة من وقتك لأمانك</span>
   <h1>بطانية الحريق</h1>
   <p>عزيزاتي منسوبات المدرسة، نتعرف اليوم على إحدى وسائل مكافحة الحرائق الأولية، وأهمية معرفة طريقة عملها وحدود استخدامها للحفاظ على سلامتنا.</p>
-  <p class="by">إعداد: منسقة الأمن والسلامة، شيخة العتيبي</p>
-  <a class="cta" href="#survey">ابدئي الاستبيان</a>
   <figure class="fig">
-    <svg viewBox="0 0 220 260" role="img" aria-label="رسم توضيحي لعلبة بطانية حريق حمراء معلقة على الجدار">
-      <rect x="20" y="10" width="180" height="200" rx="14" fill="#b3261e"/>
-      <rect x="34" y="24" width="152" height="40" rx="8" fill="#8f1d17"/>
-      <text x="110" y="52" text-anchor="middle" fill="#fff" font-family="Cairo,sans-serif" font-weight="800" font-size="22">بطانية حريق</text>
-      <rect x="34" y="78" width="152" height="108" rx="8" fill="#fff"/>
-      <path d="M60 110 L110 150 L160 110" fill="none" stroke="#b3261e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M60 134 L110 174 L160 134" fill="none" stroke="#b3261e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-      <rect x="62" y="206" width="10" height="46" rx="4" fill="#26211f"/>
-      <rect x="148" y="206" width="10" height="46" rx="4" fill="#26211f"/>
-    </svg>
-    <figcaption>رسم توضيحي لعلبة بطانية الحريق وشريطي السحب</figcaption>
+    <img src="fire-blanket.jpg" alt="بطانية حريق حمراء مع تعليمات الاستخدام" width="640" height="640">
+    <figcaption>صورة توضيحية لبطانية الحريق</figcaption>
   </figure>
 </header>
 
@@ -236,7 +225,7 @@ footer{padding-bottom:48px}
       lines.push((i+1)+") "+(ok?"صحيحة":"خاطئة"));
     });
     var name=$("uname").value.trim();
-    summary="لحظة سلامة: بطانية الحريق | الابتدائية 157\nالاسم: "+name+"\nالنتيجة: "+score+" من "+QS.length+"\n"+lines.join(" | ");
+    summary="بطانية الحريق | الابتدائية 157\nالاسم: "+name+"\nالنتيجة: "+score+" من "+QS.length+"\n"+lines.join(" | ");
     var msg=score>=6?"ممتاز، وعيك بالبطانية عالٍ.":score>=4?"جيد، راجعي الأسئلة الخاطئة أدناه.":"راجعي المعلومات في أعلى الصفحة ثم أعيدي المحاولة.";
     result.innerHTML='<h3>نتيجة '+esc(name)+'</h3><div class="score">'+score+" / "+QS.length+"</div><p>"+msg+'</p><ul class="rev">'+rows+'</ul>'+
       '<div class="acts"><button class="btn" type="button" id="copyBtn">نسخ النتيجة</button>'+
