@@ -136,14 +136,10 @@ a{color:var(--red)}
   <div class="sv">
     <h2 id="svh">استبانة بطانية الحريق</h2>
     <p>لقياس أثر التوعية اكتبي اسمك ثم أجيبي عن الأسئلة السبعة</p>
-    <form id="nameForm" class="nm" novalidate>
-      <label for="uname">الاسم (إلزامي)</label>
-      <input id="uname" name="uname" type="text" autocomplete="name" placeholder="اكتبي اسمك">
-      <div><button class="btn" type="submit" id="startBtn">ابدئي الاستبيان</button></div>
-      <p class="err" id="nameErr" role="alert"></p>
-    </form>
-    <form id="quiz" hidden novalidate></form>
-    <div id="result" class="res" hidden></div>
+    <div class="formbox">
+      <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSe3DLQaA4nwCCWuKwW5pUQBHf8Uhr3O-jcEWtbX6-YB9y16ag/viewform?embedded=true" title="استبانة بطانية الحريق" loading="lazy" width="100%" height="2600" frameborder="0" marginheight="0" marginwidth="0">جارٍ التحميل</iframe>
+    </div>
+    <p class="formlink"><a href="https://docs.google.com/forms/d/e/1FAIpQLSe3DLQaA4nwCCWuKwW5pUQBHf8Uhr3O-jcEWtbX6-YB9y16ag/viewform">فتح الاستبانة في صفحة مستقلة</a></p>
   </div>
 </section>
 
@@ -159,90 +155,5 @@ footer{padding-bottom:48px}
 </footer>
 </main>
 
-<script>
-(function(){
-  var QS=[
-    {q:"ما بطانية الحريق؟",o:["قماش مقاوم للنار يخمد الحريق الصغير بتغطيته","جهاز إنذار يعمل بالدخان","مادة سائلة ترش على اللهب"],a:0,w:"هي قماش مقاوم للنار يغطي الحريق ويقطع عنه الأكسجين"},
-    {q:"متى تكون بطانية الحريق مناسبة؟",o:["حريق زيت صغير في إناء الطهي","حريق كبير يملأ الغرفة","حريق في الطابق كله"],a:0,w:"تناسب الحرائق الصغيرة كحريق الزيت في الإناء متى كان الاقتراب آمنًا"},
-    {q:"مم تُصنع بطانيات الحريق غالبًا؟",o:["القطن العادي","ألياف الزجاج المنسوجة","الصوف الخشن"],a:1,w:"غالبًا من ألياف الزجاج لأنها تتحمل الحرارة"},
-    {q:"هل نستخدم الماء على زيت مشتعل؟",o:["نعم بكمية كبيرة","نعم بكمية قليلة","لا أبدًا"],a:2,w:"الماء يطيّر الزيت المشتعل ويوسّع الحريق فلا يُستخدم أبدًا"},
-    {q:"ماذا تفعلين إذا كبر الحريق وانتشر؟",o:["أحاول إخماده وحدي","أخرج وأتصل بالدفاع المدني 998","أنتظر حتى ينطفئ وحده"],a:1,w:"سلامتك أولًا: اخرجي واتصلي بالدفاع المدني على 998"},
-    {q:"ماذا تفعلين بالبطانية بعد تغطية الحريق؟",o:["أرفعها فورًا لأتأكد","أتركها حتى يبرد الإناء","أرميها في سلة المهملات وهي ساخنة"],a:1,w:"تُترك في مكانها حتى يبرد الإناء لأن رفعها مبكرًا قد يعيد الاشتعال"},
-    {q:"كيف تمسكين البطانية عند استخدامها؟",o:["أطوي حافتيها فوق يدي وأغطي الحريق من جهتي إلى الأمام","أمسكها من منتصفها وأرميها من بعيد","أمسكها بيد واحدة وأقترب كثيرًا"],a:0,w:"احمي يديك بطي الحافتين وغطي الحريق بحركة هادئة من جهتك إلى الأمام"}
-  ];
-  var $=function(i){return document.getElementById(i)};
-  var nameForm=$("nameForm"),quiz=$("quiz"),result=$("result"),nameErr=$("nameErr");
-  var summary="";
-
-  function esc(s){return s.replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
-
-  function buildQuiz(){
-    var h="";
-    QS.forEach(function(x,i){
-      h+='<fieldset class="q"><legend>'+(i+1)+". "+esc(x.q)+"</legend>";
-      x.o.forEach(function(t,j){
-        h+='<label class="opt" for="q'+i+'_'+j+'"><input type="radio" id="q'+i+'_'+j+'" name="q'+i+'" value="'+j+'"><span>'+esc(t)+"</span></label>";
-      });
-      h+="</fieldset>";
-    });
-    h+='<p class="err" id="qErr" role="alert"></p><button class="btn" type="submit">عرض النتيجة</button>';
-    quiz.innerHTML=h;
-  }
-
-  nameForm.addEventListener("submit",function(e){
-    e.preventDefault();
-    var n=$("uname").value.trim();
-    if(!n){nameErr.textContent="اكتبي اسمك أولًا لبدء الاستبيان";$("uname").focus();return}
-    nameErr.textContent="";
-    buildQuiz();
-    quiz.hidden=false;
-    $("startBtn").disabled=true;$("uname").readOnly=true;
-    quiz.scrollIntoView({behavior:"smooth",block:"start"});
-  });
-
-  quiz.addEventListener("submit",function(e){
-    e.preventDefault();
-    var score=0,rows="",lines=[],miss=0;
-    for(var i=0;i<QS.length;i++){
-      var c=quiz.querySelector('input[name="q'+i+'"]:checked');
-      if(!c){$("qErr").textContent="أجيبي عن السؤال "+(i+1)+" ثم اضغطي عرض النتيجة";
-        var f=quiz.querySelectorAll(".q")[i];f.scrollIntoView({behavior:"smooth",block:"center"});return}
-    }
-    QS.forEach(function(x,i){
-      var v=+quiz.querySelector('input[name="q'+i+'"]:checked').value,ok=v===x.a;
-      if(ok)score++;
-      rows+='<li class="'+(ok?"ok":"")+'"><strong>'+(i+1)+". "+(ok?"إجابة صحيحة":"إجابة غير صحيحة")+"</strong><small>"+esc(x.w)+"</small></li>";
-      lines.push((i+1)+") "+(ok?"صحيحة":"خاطئة"));
-    });
-    var name=$("uname").value.trim();
-    summary="بطانية الحريق | الابتدائية 157\nالاسم: "+name+"\nالنتيجة: "+score+" من "+QS.length+"\n"+lines.join(" | ");
-    var msg=score>=6?"ممتاز وعيك بالبطانية عالٍ":score>=4?"جيد راجعي الأسئلة الخاطئة أدناه":"راجعي المعلومات في أعلى الصفحة ثم أعيدي المحاولة";
-    result.innerHTML='<h3>نتيجة '+esc(name)+'</h3><div class="score">'+score+" / "+QS.length+"</div><p>"+msg+'</p><ul class="rev">'+rows+'</ul>'+
-      '<div class="acts"><button class="btn" type="button" id="copyBtn">نسخ النتيجة</button>'+
-      '<a class="btn alt" id="waBtn" href="https://wa.me/?text='+encodeURIComponent(summary)+'">مشاركة عبر واتساب</a>'+
-      '<button class="btn alt" type="button" id="againBtn">إرسال جديد</button></div><p class="okmsg" id="copyMsg" role="status"></p>';
-    quiz.hidden=true;result.hidden=false;
-    result.scrollIntoView({behavior:"smooth",block:"start"});
-    $("copyBtn").addEventListener("click",copy);
-    $("againBtn").addEventListener("click",reset);
-  });
-
-  function copy(){
-    var m=$("copyMsg");
-    function fallback(){
-      var t=document.createElement("textarea");t.value=summary;document.body.appendChild(t);t.select();
-      var ok=false;try{ok=document.execCommand("copy")}catch(_){}
-      document.body.removeChild(t);m.textContent=ok?"تم نسخ النتيجة":"تعذر النسخ حددي النص يدويًا";
-    }
-    try{navigator.clipboard.writeText(summary).then(function(){m.textContent="تم نسخ النتيجة"},fallback)}catch(_){fallback()}
-  }
-
-  function reset(){
-    result.hidden=true;result.innerHTML="";quiz.hidden=true;quiz.innerHTML="";
-    $("uname").value="";$("uname").readOnly=false;$("startBtn").disabled=false;
-    $("survey").scrollIntoView({behavior:"smooth",block:"start"});$("uname").focus();
-  }
-})();
-</script>
 </body>
 </html>
