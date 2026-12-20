@@ -136,7 +136,8 @@ a{color:var(--red)}
   <div class="sv">
     <h2 id="svh">استبانة بطانية الحريق</h2>
     <p>لقياس أثر التوعية اكتبي اسمك ثم أجيبي عن الأسئلة السبعة</p>
-    <div class="formbox">
+    <button class="startbtn" type="button" id="startBtn">ابدئي الاستبانة</button>
+    <div class="formbox" id="formbox" hidden>
       <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSe3DLQaA4nwCCWuKwW5pUQBHf8Uhr3O-jcEWtbX6-YB9y16ag/viewform?embedded=true" title="استبانة بطانية الحريق" loading="lazy" width="100%" height="2180" frameborder="0" marginheight="0" marginwidth="0">جارٍ التحميل</iframe>
     </div>
     <p class="formlink"><a href="https://docs.google.com/forms/d/e/1FAIpQLSe3DLQaA4nwCCWuKwW5pUQBHf8Uhr3O-jcEWtbX6-YB9y16ag/viewform">فتح الاستبانة في صفحة مستقلة</a></p>
@@ -154,6 +155,12 @@ footer{padding-bottom:48px}
   
 </footer>
 </main>
+<script>
+document.getElementById("startBtn").addEventListener("click",function(){
+  document.getElementById("formbox").hidden=false;
+  this.hidden=true;
+});
+</script>
 
 </body>
 </html>
